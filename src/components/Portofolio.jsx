@@ -72,7 +72,7 @@ export default function Portofolio() {
                     "
         >
           {filteredProjects.map((project) => (
-            <PortofolioCard key={project.id} project={project} />
+            <PortofolioCard key={project.slug} project={project} />
           ))}
         </motion.div>
       </div>

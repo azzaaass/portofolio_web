@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { FiX, FiChevronLeft, FiChevronRight, FiImage } from "react-icons/fi";
+import ZoomableImage from "./ZoomableImage";
 
 export default function ProjectsGallery({ gallery = [], title }) {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -245,13 +246,12 @@ export default function ProjectsGallery({ gallery = [], title }) {
               className="max-w-4xl w-full"
               onClick={(e) => e.stopPropagation()}
             >
-              <img
+              <ZoomableImage
                 src={gallery[activeIndex].src}
                 alt={gallery[activeIndex].caption || title}
-                className="w-full max-h-[75vh] object-contain rounded-2xl mx-auto"
               />
 
-              <div className="mt-4 text-center">
+              <div className="mt-3 text-center">
                 {gallery[activeIndex].caption && (
                   <p className="text-white/90">{gallery[activeIndex].caption}</p>
                 )}
